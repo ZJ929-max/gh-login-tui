@@ -1,0 +1,17 @@
+{
+  "name": "gh-login-tui",
+  "version": "1.0.0",
+  "private": false,
+  "license": "MIT",
+  "description": "给中国宝宝的 GitHub 登录向导（gh auth login 的中文 TUI）",
+  "type": "module",
+  "bin": { "gh-login-tui": "bin/gh-login-tui.mjs" },
+  "scripts": {
+    "start": "node bin/gh-login-tui.mjs",
+    "demo": "node bin/gh-login-tui.mjs --demo",
+    "check": "node bin/gh-login-tui.mjs --check",
+    "snapshot": "node bin/gh-login-tui.mjs --snapshot all",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=18" }
+}

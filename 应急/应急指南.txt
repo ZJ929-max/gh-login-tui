@@ -1,0 +1,45 @@
+﻿gh 登录向导 · 应急指南
+================================
+
+这个文件夹里的东西，只有「启动.cmd 双击没反应、闪一下就没了、或者提示没有 Node」时才需要。
+平时你只需要上一层的 启动.cmd。
+
+一、先看它为什么起不来
+  双击本文件夹里的 诊断.cmd。
+  它会检查系统版本、node / gh / git / powershell / winget 在不在、文件齐不齐、临时目录能不能写，
+  结果存到 %TEMP%\gh-login-tui-diag.txt，并把内容显示出来。
+  把那段文字（或那个文件）发我，就能定位。
+
+二、没有 Node
+  回到上一层，双击 启动.cmd：它会问你要不要下便携版 Node（约 30MB，不需要管理员、不装进系统）。
+  下不动就手动装：https://nodejs.org/zh-cn/download （选 LTS，下一步下一步）。
+  装完重开窗口，再双击 启动.cmd。
+
+三、Node 装不上 / 被公司策略拦住
+  双击本文件夹里的 直连登录.cmd：它跳过向导，直接用 gh 自己的英文界面登录。
+  只要机器上有 gh，这条路就能走通。
+
+四、gh 也没有
+  用 winget 装：winget install --id GitHub.cli -e
+  或者去 https://cli.github.com 下安装包。
+  非管理员：下「便携版 zip」，解压后把 bin 目录加进 PATH。
+
+五、终端显示乱码 / 画面错位
+  换 Windows Terminal 打开；或者回到上一层用纯文字模式：
+      node bin\gh-login-tui.mjs --plain
+  在 CI、管道、远程 shell 里也会自动变纯文字，不会卡住。
+
+六、完全连不上网
+  登录必须在 GitHub 上完成，没网就做不了。
+  先解决网络（手机热点 / 代理），回来再跑：体检页会告诉你是 DNS、TCP 还是 TLS 断了。
+
+七、最后的手动版（任何终端都能敲）
+      gh auth login --hostname github.com --git-protocol https --web
+  看到 one-time code 就抄下来，按回车打开浏览器，输入码 → Continue → Authorize。
+  完成后确认：
+      gh auth status --hostname github.com
+
+需要帮忙时，请附上：
+  · 诊断.cmd 的输出
+  · 你双击的是哪个文件
+  · 屏幕上的原话（截图也行）
