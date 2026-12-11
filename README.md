@@ -1,5 +1,7 @@
 # gh 登录向导 · 中国宝宝版
 
+> **English:** A Chinese TUI wizard for `gh auth login` — zero dependencies, plain-text fallback.
+
 > 一条命令的活，我们做成了一整套向导：`gh auth login --hostname github.com` 的中文图形界面。
 
 给第一次用命令行的人、被 GitHub 的英文提示劝退的人、以及在国内网络里被 TLS 握手掐断过的人。
